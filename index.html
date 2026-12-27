@@ -3,401 +3,483 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>NAMA HOST</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#91a2bc;--blue:#4385ff;--green:#24c78a;--red:#ff6677}
 *{box-sizing:border-box}
-body{margin:0;background:#0d1421;color:#eef3fc;font-family:Tahoma}
-header{height:68px;background:#131e30;border-bottom:1px solid #29364b;
-display:flex;align-items:center;justify-content:space-between;padding:0 18px}
-.logo{font-size:21px;font-weight:bold;color:#76aaff}
-button{border:0;border-radius:9px;padding:12px 16px;
-background:#3279e8;color:white;font-size:13px;cursor:pointer}
-button:disabled{opacity:.5}
-.menu{position:relative}
-.dropdown{display:none;position:absolute;left:0;top:45px;width:190px;
-background:#1b2940;padding:8px;border-radius:12px;z-index:10}
-.dropdown button{width:100%;margin:3px 0;text-align:right}
-main{max-width:950px;margin:auto;padding:17px}
-.panel{background:#152136;border:1px solid #293951;
-border-radius:14px;padding:17px;margin:14px 0}
-h2{font-size:18px;margin-top:5px}
-p{line-height:2}
-.muted{color:#9eafc7;font-size:12px;line-height:2}
-input,textarea{width:100%;padding:13px;margin:8px 0;
-background:#0b1423;border:1px solid #34445e;color:white;
-border-radius:9px;font-family:Tahoma}
-textarea{height:360px;direction:ltr;text-align:left;
-font-family:monospace;font-size:14px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.green{background:#159a70}
-.gray{background:#35445d}
-.red{background:#b94a55}
-iframe{width:100%;height:420px;border:0;border-radius:10px;background:white}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#101a2b;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}.logo span{color:#4d91ff}
+.menu-wrap{position:relative}
+.menu-btn{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:22px}
+.dropdown{display:none;position:absolute;left:0;top:48px;width:210px;background:#17243a;border:1px solid var(--line);border-radius:13px;padding:7px;box-shadow:0 15px 40px #0008}
+.dropdown.show{display:block}
+.dropdown button{width:100%;text-align:right;background:none;color:white;padding:11px;border-radius:8px}
+.dropdown button:hover{background:#263b5d}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+.hero{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#172b4b,#121d30 70%);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:27px}.hero p{margin:0;color:var(--muted);line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:16px;min-width:0}
+.panel h2{font-size:17px;margin:0 0 15px}
+label{display:block;font-size:13px;color:#b8c8df;margin:12px 0 7px}
+input,textarea{width:100%;background:#0b1526;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:320px;resize:vertical;direction:ltr;text-align:left;font-family:monospace;font-size:13px;line-height:1.7}
+.btn{padding:11px 15px;border-radius:10px;background:var(--blue);color:white;font-weight:700;transition:.18s}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:#253650}
+.btn.green{background:#168d67}
+.btn.red{background:#8c3444}
+.btn.full{width:100%;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{padding:12px;border-radius:10px;background:#0b1526;color:var(--muted);font-size:13px;line-height:1.9;margin-top:12px;overflow-wrap:anywhere}
+.status.ok{color:#6de5b5}.status.err{color:#ff8793}
+.preview{width:100%;height:330px;background:white;border:0;border-radius:10px}
+.site{padding:13px;background:#0b1526;border:1px solid var(--line);border-radius:11px;margin-top:9px;overflow-wrap:anywhere}
+.site strong{display:block;margin-bottom:5px}
+.site a{color:#76aaff;font-size:13px}
+.small{color:var(--muted);font-size:12px;line-height:1.8}
 .hidden{display:none!important}
-.site{background:#1d2b42;padding:14px;border-radius:10px;
-margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.site button{padding:9px}
-.status{padding:12px;border-radius:9px;background:#0c1929;
-font-size:12px;line-height:2;margin-top:12px;overflow-wrap:anywhere}
-a{color:#79b2ff;overflow-wrap:anywhere}
+footer{text-align:center;color:#71829d;font-size:12px;padding:25px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.hero h1{font-size:22px}textarea{min-height:280px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">NAMA HOST</div>
-<div class="menu">
-<button onclick="toggleMenu()">⋮</button>
-<div class="dropdown" id="menu">
-<button onclick="page('home')">صفحه اصلی</button>
-<button onclick="newSite()">ساخت سایت رایگان</button>
-<button onclick="page('sites')">سایت‌های من</button>
-<button onclick="page('settings')">تنظیمات GitHub</button>
-</div>
-</div>
+  <div class="logo">NAMA <span>HOST</span></div>
+  <div class="menu-wrap">
+    <button class="menu-btn" id="menuButton">⋮</button>
+    <div class="dropdown" id="dropdown">
+      <button onclick="focusPublish()">＋ ساخت هاست جدید</button>
+      <button onclick="showConnect()">⚙ اتصال GitHub</button>
+      <button onclick="document.getElementById('htmlFile').click()">↑ آپلود فایل HTML</button>
+      <button onclick="showSites()">▤ مدیریت هاست‌ها</button>
+      <button onclick="focusEditor()">✎ ویرایش کد</button>
+    </div>
+  </div>
 </header>
 
 <main>
+  <section class="hero">
+    <h1>ساخت و انتشار سایت با NAMA HOST</h1>
+    <p>کدت را بنویس، پیش‌نمایش بگیر و با حساب GitHub خودت منتشرش کن.</p>
+  </section>
 
-<section id="home">
-<div class="panel">
-<h2>NAMA HOST</h2>
-<p class="muted">ساخت، طراحی و انتشار سایت با HTML؛ بدون خرید هاست.</p>
-<div class="actions">
-<button onclick="newSite()">＋ ساخت سایت رایگان</button>
-<button class="gray" onclick="page('sites')">سایت‌های من</button>
-</div>
-</div>
-<div class="panel">
-<h2>آخرین سایت‌ها</h2>
-<div id="homeSites"></div>
-</div>
-</section>
+  <section class="panel" id="connectPanel">
+    <h2>اتصال به حساب GitHub</h2>
+    <label>توکن دسترسی GitHub</label>
+    <input id="tokenInput" type="password" placeholder="توکن GitHub را وارد کن">
+    <div class="actions">
+      <button class="btn" onclick="connectGitHub()">اتصال و شناسایی حساب</button>
+      <button class="btn secondary" onclick="openTokenPage()">ساخت توکن</button>
+      <button class="btn red" onclick="disconnect()">قطع اتصال</button>
+    </div>
+    <div class="status" id="connectionStatus">هنوز به GitHub متصل نشده‌ای.</div>
+    <p class="small">توکن فقط در حافظه همین صفحه نگهداری می‌شود و در حافظه دائمی مرورگر ذخیره نمی‌شود. آن را برای هیچ‌کس ارسال نکن.</p>
+  </section>
 
-<section id="settings" class="hidden">
-<div class="panel">
-<h2>اتصال به GitHub</h2>
-<p class="muted">
-نام کاربری متصل به سیستم:
-<b dir="ltr">amirxp-aa</b>
-</p>
-<p class="muted">
-برای انتشار، یک Personal Access Token از GitHub بساز.
-برای این برنامه مجوز Repository (repo) لازم است.
-توکن را فقط در این قسمت وارد کن.
-</p>
-<input id="token" type="password" placeholder="GitHub Personal Access Token" dir="ltr">
-<div class="actions">
-<button onclick="saveToken()">ذخیره موقت اتصال</button>
-<button class="gray" onclick="clearToken()">پاک کردن توکن</button>
-<button class="gray" onclick="openGitHub()">ورود به GitHub</button>
-</div>
-<div class="status">
-توکن فقط تا زمان باز بودن صفحه در حافظه برنامه نگهداری می‌شود و در LocalStorage ذخیره نمی‌شود.
-</div>
-</div>
-</section>
-
-<section id="editor" class="hidden">
-<div class="panel">
-<h2>ساخت سایت جدید</h2>
-<p class="muted">نام سایت را وارد کن. فقط حروف انگلیسی، عدد و خط تیره مجاز است.</p>
-<input id="siteName" placeholder="مثلاً my-shop" dir="ltr">
-<h2>کد HTML سایت</h2>
-<textarea id="code" spellcheck="false" placeholder="<!DOCTYPE html>
-<html>
+  <section class="grid">
+    <div class="panel" id="editorPanel">
+      <h2>ویرایشگر HTML</h2>
+      <label>کد سایت</label>
+      <textarea id="code" spellcheck="false"><!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-<title>My Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سایت من</title>
+<style>
+body{
+  font-family:Tahoma;
+  background:#f1f5fb;
+  text-align:center;
+  padding:50px 15px;
+}
+.card{
+  max-width:500px;
+  margin:auto;
+  padding:30px;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 10px 35px #0001;
+}
+h1{color:#2563eb}
+button{
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:12px 25px;
+  border-radius:10px;
+}
+</style>
 </head>
 <body>
-<h1>Hello World</h1>
+<div class="card">
+<h1>به سایت من خوش آمدید</h1>
+<p>این اولین سایت من است!</p>
+<button onclick="alert('سلام!')">کلیک کن</button>
+</div>
 </body>
-</html>"></textarea>
-<div class="actions">
-<button onclick="preview()">پیش‌نمایش</button>
-<button class="green" onclick="publish()">انتشار سایت</button>
-<button class="gray" onclick="downloadCode()">دانلود HTML</button>
-</div>
-<div id="publishStatus" class="status">آماده کدنویسی</div>
-</div>
-<div class="panel">
-<h2>پیش‌نمایش زنده</h2>
-<iframe id="previewFrame" sandbox="allow-scripts allow-forms allow-modals"></iframe>
-</div>
-</section>
+</html></textarea>
+      <div class="actions">
+        <button class="btn" onclick="updatePreview()">اجرای کد</button>
+        <button class="btn secondary" onclick="downloadHTML()">دریافت فایل HTML</button>
+        <button class="btn secondary" onclick="document.getElementById('htmlFile').click()">آپلود فایل</button>
+      </div>
+      <input type="file" id="htmlFile" accept=".html,.htm,text/html" class="hidden">
+    </div>
 
-<section id="sites" class="hidden">
-<div class="panel">
-<h2>سایت‌های من</h2>
-<div id="siteList"></div>
-</div>
-</section>
+    <div class="panel">
+      <h2>پیش‌نمایش سایت</h2>
+      <iframe class="preview" id="preview" sandbox="allow-scripts allow-forms"></iframe>
+      <p class="small">برای مشاهده تغییرات، دکمه اجرای کد را بزن.</p>
+    </div>
+  </section>
 
-<section id="manage" class="hidden">
-<div class="panel">
-<h2 id="manageTitle">مدیریت سایت</h2>
-<div class="actions">
-<button onclick="editSite()">ویرایش کد</button>
-<button class="green" onclick="publish()">انتشار تغییرات</button>
-<button class="gray" onclick="openCurrent()">مشاهده سایت</button>
-</div>
-<div id="manageStatus" class="status"></div>
-</div>
-</section>
+  <section class="panel" id="publishPanel">
+    <h2>انتشار سایت در GitHub Pages</h2>
+    <label>نام سایت / مخزن</label>
+    <input id="siteName" placeholder="مثلاً nama-site">
+    <label>توضیحات سایت</label>
+    <input id="siteDescription" placeholder="سایت ساخته‌شده با NAMA HOST">
+    <button class="btn green full" id="publishButton" onclick="publishSite()">ساخت هاست و انتشار سایت</button>
+    <div class="status" id="publishStatus">ابتدا حساب GitHub را متصل کن.</div>
+  </section>
 
+  <section class="panel" id="sitesPanel">
+    <h2>مدیریت هاست‌های من</h2>
+    <div id="sitesList" class="small">هنوز هاستی ثبت نشده است.</div>
+    <button class="btn secondary full" onclick="loadSites()">به‌روزرسانی فهرست</button>
+  </section>
+
+  <section class="panel">
+    <h2>ورود به یک دامنه یا سایت</h2>
+    <label>آدرس سایت</label>
+    <input id="domainInput" placeholder="https://example.com">
+    <button class="btn full" onclick="openDomain()">باز کردن سایت</button>
+  </section>
 </main>
 
+<footer>NAMA HOST · ابزار ساخت و انتشار سایت</footer>
+
 <script>
-const OWNER="amirxp-aa";
-const API="https://api.github.com";
-let token="";
-let sites=JSON.parse(localStorage.getItem("nama_sites")||"[]");
-let current=-1;
+const API = "https://api.github.com";
+let token = "";
+let OWNER = "";
 
-function saveSites(){
-localStorage.setItem("nama_sites",JSON.stringify(sites));
+const $ = id => document.getElementById(id);
+
+function setStatus(id, message, type=""){
+  const el=$(id);
+  el.textContent=message;
+  el.className="status "+type;
 }
 
-function toggleMenu(){
-let m=document.getElementById("menu");
-m.style.display=m.style.display==="block"?"none":"block";
-}
+$("menuButton").onclick=()=> $("dropdown").classList.toggle("show");
 
-function page(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-document.getElementById("menu").style.display="none";
-renderSites();
-}
-
-function saveToken(){
-token=document.getElementById("token").value.trim();
-if(!token){alert("توکن را وارد کن");return;}
-alert("توکن فقط در حافظه همین صفحه نگهداری شد.");
-}
-
-function clearToken(){
-token="";
-document.getElementById("token").value="";
-alert("توکن از حافظه برنامه پاک شد.");
-}
-
-function openGitHub(){
-window.open("https://github.com/settings/tokens/new?scopes=repo","_blank");
-}
-
-function newSite(){
-current=-1;
-document.getElementById("siteName").value="";
-document.getElementById("code").value=
-'<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<title>سایت من</title>\n</head>\n<body>\n<h1>به سایت من خوش آمدید</h1>\n</body>\n</html>';
-document.getElementById("publishStatus").textContent="آماده ساخت سایت";
-page("editor");
-}
-
-function preview(){
-document.getElementById("previewFrame").srcdoc=
-document.getElementById("code").value;
-}
-
-function downloadCode(){
-let blob=new Blob([document.getElementById("code").value],{type:"text/html"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="index.html";
-a.click();
-URL.revokeObjectURL(a.href);
-}
-
-function slugify(s){
-return s.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-")
-.replace(/-+/g,"-").replace(/^-|-$/g,"");
-}
-
-function status(msg){
-let el=document.getElementById("publishStatus");
-el.textContent=msg;
-}
-
-async function request(path,method="GET",body=null){
-let headers={
-"Accept":"application/vnd.github+json",
-"Authorization":"Bearer "+token,
-"X-GitHub-Api-Version":"2022-11-28"
-};
-if(body)headers["Content-Type"]="application/json";
-let res=await fetch(API+path,{
-method,headers,
-body:body?JSON.stringify(body):undefined
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".menu-wrap")) $("dropdown").classList.remove("show");
 });
-let data={};
-try{data=await res.json()}catch(e){}
-if(!res.ok){
-throw new Error(data.message||("خطای GitHub: "+res.status));
-}
-return data;
-}
 
-function base64(text){
-let bytes=new TextEncoder().encode(text);
-let binary="";
-bytes.forEach(b=>binary+=String.fromCharCode(b));
-return btoa(binary);
+function focusPublish(){
+  $("publishPanel").scrollIntoView({behavior:"smooth"});
+  $("dropdown").classList.remove("show");
 }
-
-async function publish(){
-if(!token){
-alert("ابتدا در تنظیمات GitHub توکن را وارد کن.");
-page("settings");
-return;
+function focusEditor(){
+  $("editorPanel").scrollIntoView({behavior:"smooth"});
+  $("dropdown").classList.remove("show");
 }
-
-let name=slugify(document.getElementById("siteName").value);
-let code=document.getElementById("code").value;
-
-if(!name){alert("نام سایت را وارد کن.");return;}
-if(!code.trim()){alert("کد HTML خالی است.");return;}
-if(current<0 && sites.some(s=>s.name===name)){
-alert("این نام قبلاً در سایت‌های ذخیره‌شده استفاده شده است.");
-return;
+function showConnect(){
+  $("connectPanel").scrollIntoView({behavior:"smooth"});
+  $("dropdown").classList.remove("show");
+}
+function showSites(){
+  $("sitesPanel").scrollIntoView({behavior:"smooth"});
+  $("dropdown").classList.remove("show");
+}
+function openTokenPage(){
+  window.open("https://github.com/settings/tokens/new?scopes=repo&description=NAMA-HOST","_blank");
 }
 
-let btn=document.querySelector("#editor .green");
-btn.disabled=true;
+async function api(path,method="GET",body=null){
+  const options={
+    method,
+    headers:{
+      "Accept":"application/vnd.github+json",
+      "Authorization":"Bearer "+token,
+      "X-GitHub-Api-Version":"2022-11-28"
+    }
+  };
+  if(body){
+    options.headers["Content-Type"]="application/json";
+    options.body=JSON.stringify(body);
+  }
+  const response=await fetch(API+path,options);
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){
+    throw new Error(data.message || "خطای GitHub: "+response.status);
+  }
+  return data;
+}
 
-try{
-status("۱. در حال بررسی مخزن GitHub...");
+async function connectGitHub(){
+  const entered=$("tokenInput").value.trim();
+  if(!entered){
+    setStatus("connectionStatus","توکن را وارد کن.","err");
+    return;
+  }
+  token=entered;
+  OWNER="";
+  setStatus("connectionStatus","در حال بررسی توکن و شناسایی حساب...");
+  try{
+    const user=await api("/user");
+    OWNER=user.login;
+    setStatus("connectionStatus","اتصال موفق! حساب شناسایی شد: "+OWNER+" | https://github.com/"+OWNER,"ok");
+    loadSites();
+  }catch(error){
+    token="";
+    OWNER="";
+    setStatus("connectionStatus","اتصال ناموفق: "+error.message,"err");
+  }
+}
 
-let repo;
-try{
-repo=await request("/repos/"+OWNER+"/"+name);
-}catch(e){
-if(!String(e.message).includes("Not Found"))throw e;
-status("۲. در حال ساخت مخزن جدید...");
-repo=await request("/user/repos","POST",{
-name:name,
-description:"Website created with NAMA HOST",
-private:false,
-auto_init:true
+function disconnect(){
+  token="";
+  OWNER="";
+  $("tokenInput").value="";
+  setStatus("connectionStatus","اتصال قطع شد.");
+  setStatus("publishStatus","برای انتشار دوباره باید به GitHub متصل شوی.");
+}
+
+function updatePreview(){
+  $("preview").srcdoc=$("code").value;
+}
+
+function downloadHTML(){
+  const blob=new Blob([$("code").value],{type:"text/html;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="index.html";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+$("htmlFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(!file.name.toLowerCase().endsWith(".html") && !file.name.toLowerCase().endsWith(".htm")){
+    alert("فقط فایل HTML قابل قبول است.");
+    return;
+  }
+  $("code").value=await file.text();
+  updatePreview();
+  e.target.value="";
 });
+
+function cleanRepoName(name){
+  return name.trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g,"-")
+    .replace(/^[.-]+|[.-]+$/g,"")
+    .slice(0,90);
 }
 
-let branch=repo.default_branch||"main";
-
-status("۳. در حال ارسال فایل index.html...");
-
-let sha="";
-try{
-let old=await request("/repos/"+OWNER+"/"+name+"/contents/index.html?ref="+branch);
-sha=old.sha;
-}catch(e){}
-
-let body={
-message:"Publish website with NAMA HOST",
-content:base64(code),
-branch:branch
-};
-if(sha)body.sha=sha;
-
-await request("/repos/"+OWNER+"/"+name+"/contents/index.html","PUT",body);
-
-status("۴. در حال فعال‌سازی GitHub Pages...");
-
-let pagesPath="/repos/"+OWNER+"/"+name+"/pages";
-
-try{
-await request(pagesPath,"POST",{
-source:{branch:branch,path:"/"}
-});
-}catch(e){
-if(String(e.message).includes("already exists") ||
-String(e.message).includes("409")){
-await request(pagesPath,"PUT",{
-build_type:"legacy",
-source:{branch:branch,path:"/"}
-});
-}else{
-throw e;
-}
+function encodeBase64UTF8(text){
+  const bytes=new TextEncoder().encode(text);
+  let binary="";
+  bytes.forEach(b=>binary+=String.fromCharCode(b));
+  return btoa(binary);
 }
 
-let url="https://"+OWNER+".github.io/"+name+"/";
+async function publishSite(){
+  if(!token || !OWNER){
+    setStatus("publishStatus","ابتدا به GitHub متصل شو.","err");
+    showConnect();
+    return;
+  }
 
-let item={
-name:name,
-url:url,
-code:code,
-repo:name
-};
+  const repo=cleanRepoName($("siteName").value);
+  if(!repo){
+    setStatus("publishStatus","نام معتبر برای سایت وارد کن.","err");
+    return;
+  }
 
-let index=sites.findIndex(s=>s.name===name);
-if(index>=0)sites[index]=item;
-else sites.push(item);
+  const button=$("publishButton");
+  button.disabled=true;
+  button.textContent="در حال انتشار...";
+  setStatus("publishStatus","در حال ساخت مخزن و انتشار فایل‌ها...");
 
-current=sites.findIndex(s=>s.name===name);
-saveSites();
+  try{
+    let repository;
+    let isNew=false;
 
-status("انتشار با موفقیت ارسال شد! لینک سایت: "+url+
-" ممکن است آماده شدن سایت چند دقیقه طول بکشد.");
+    try{
+      repository=await api("/repos/"+OWNER+"/"+encodeURIComponent(repo));
+    }catch(error){
+      if(!String(error.message).toLowerCase().includes("not found")) throw error;
 
-document.getElementById("manageTitle").textContent=name;
-document.getElementById("manageStatus").innerHTML=
-'لینک سایت: <a href="'+url+'" target="_blank">'+url+'</a>';
-page("manage");
+      repository=await api("/user/repos","POST",{
+        name:repo,
+        description:$("siteDescription").value.trim() || "Created with NAMA HOST",
+        private:false,
+        auto_init:true
+      });
+      isNew=true;
+    }
 
-}catch(e){
-status("خطا: "+e.message+
-"\nمجوز توکن، نام کاربری، مخزن و تنظیمات GitHub Pages را بررسی کن.");
-}finally{
-btn.disabled=false;
+    let branch=repository.default_branch || "main";
+
+    // صبر کوتاه برای آماده شدن شاخه مخزن جدید
+    if(isNew) await new Promise(resolve=>setTimeout(resolve,1800));
+
+    let oldFile=null;
+    try{
+      oldFile=await api("/repos/"+OWNER+"/"+repo+"/contents/index.html?ref="+encodeURIComponent(branch));
+    }catch(e){}
+
+    const payload={
+      message:"Publish website with NAMA HOST",
+      content:encodeBase64UTF8($("code").value),
+      branch
+    };
+    if(oldFile && oldFile.sha) payload.sha=oldFile.sha;
+
+    await api("/repos/"+OWNER+"/"+repo+"/contents/index.html","PUT",payload);
+
+    try{
+      await api("/repos/"+OWNER+"/"+repo+"/pages","POST",{
+        source:{branch:branch,path:"/"}
+      });
+    }catch(pageError){
+      // اگر Pages از قبل فعال باشد، انتشار فایل همچنان انجام شده است.
+      if(!String(pageError.message).toLowerCase().includes("already exists") &&
+         !String(pageError.message).toLowerCase().includes("already enabled") &&
+         !String(pageError.message).toLowerCase().includes("409") &&
+         !String(pageError.message).toLowerCase().includes("422")){
+        throw pageError;
+      }
+    }
+
+    const siteURL="https://"+OWNER+".github.io/"+repo+"/";
+    saveSite({name:repo,url:siteURL,owner:OWNER});
+
+    setStatus("publishStatus","فایل سایت با موفقیت ارسال شد. لینک سایت: "+siteURL+" ممکن است فعال شدن آن چند دقیقه طول بکشد.","ok");
+    loadSites();
+
+  }catch(error){
+    setStatus("publishStatus","خطا: "+error.message+" | دسترسی توکن و تنظیمات مخزن را بررسی کن.","err");
+  }finally{
+    button.disabled=false;
+    button.textContent="ساخت هاست و انتشار سایت";
+  }
 }
+
+function getSavedSites(){
+  try{return JSON.parse(localStorage.getItem("nama_host_sites")||"[]");}
+  catch(e){return [];}
 }
 
-function renderSites(){
-let html="";
-sites.forEach((s,i)=>{
-html+=`<div class="site">
-<div><b>${safe(s.name)}</b>
-<div class="muted"><a href="${safe(s.url)}" target="_blank">مشاهده سایت</a></div>
-</div>
-<button onclick="selectSite(${i})">مدیریت</button>
-</div>`;
-});
-if(!html)html='<p class="muted">هنوز سایتی نساخته‌ای.</p>';
-document.getElementById("siteList").innerHTML=html;
-document.getElementById("homeSites").innerHTML=html;
+function saveSite(site){
+  const sites=getSavedSites().filter(s=>!(s.owner===site.owner && s.name===site.name));
+  sites.unshift(site);
+  localStorage.setItem("nama_host_sites",JSON.stringify(sites));
 }
 
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+async function loadSites(){
+  const box=$("sitesList");
+  let sites=getSavedSites();
+
+  if(token && OWNER){
+    try{
+      const repos=await api("/user/repos?per_page=100&sort=updated");
+      const githubSites=repos
+        .filter(r=>!r.fork)
+        .map(r=>({
+          name:r.name,
+          owner:OWNER,
+          url:"https://"+OWNER+".github.io/"+r.name+"/"
+        }));
+      sites=githubSites;
+      localStorage.setItem("nama_host_sites",JSON.stringify(sites));
+    }catch(e){}
+  }
+
+  if(!sites.length){
+    box.textContent="هنوز هاستی ثبت نشده است.";
+    return;
+  }
+
+  box.innerHTML="";
+  sites.forEach(site=>{
+    const item=document.createElement("div");
+    item.className="site";
+
+    const title=document.createElement("strong");
+    title.textContent=site.name;
+
+    const link=document.createElement("a");
+    link.href=site.url;
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent=site.url;
+
+    const edit=document.createElement("button");
+    edit.className="btn secondary";
+    edit.style.marginTop="10px";
+    edit.textContent="ویرایش این هاست";
+    edit.onclick=()=>editSite(site.name);
+
+    item.append(title,link,document.createElement("br"),edit);
+    box.appendChild(item);
+  });
 }
 
-function selectSite(i){
-current=i;
-document.getElementById("manageTitle").textContent=sites[i].name;
-document.getElementById("manageStatus").innerHTML=
-'لینک: <a href="'+sites[i].url+'" target="_blank">'+sites[i].url+'</a>';
-page("manage");
+async function editSite(repo){
+  if(!token || !OWNER){
+    alert("ابتدا به GitHub متصل شو.");
+    showConnect();
+    return;
+  }
+  try{
+    const data=await api("/repos/"+OWNER+"/"+repo+"/contents/index.html");
+    const response=await fetch(data.download_url);
+    if(!response.ok)throw new Error("فایل قابل دریافت نیست.");
+    $("code").value=await response.text();
+    $("siteName").value=repo;
+    updatePreview();
+    focusEditor();
+    alert("کد سایت بارگذاری شد. پس از ویرایش، انتشار را دوباره بزن.");
+  }catch(error){
+    alert("خطا در دریافت فایل: "+error.message);
+  }
 }
 
-function editSite(){
-if(current<0)return;
-document.getElementById("siteName").value=sites[current].name;
-document.getElementById("code").value=sites[current].code;
-document.getElementById("publishStatus").textContent="در حال ویرایش: "+sites[current].name;
-page("editor");
+function openDomain(){
+  let url=$("domainInput").value.trim();
+  if(!url){
+    alert("آدرس سایت را وارد کن.");
+    return;
+  }
+  if(!/^https?:\/\//i.test(url)) url="https://"+url;
+  try{
+    const parsed=new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol))throw new Error();
+    window.open(parsed.href,"_blank","noopener");
+  }catch(e){
+    alert("آدرس واردشده معتبر نیست.");
+  }
 }
 
-function openCurrent(){
-if(current<0)return;
-window.open(sites[current].url,"_blank");
-}
-
-renderSites();
+updatePreview();
+loadSites();
 </script>
 </body>
 </html>
